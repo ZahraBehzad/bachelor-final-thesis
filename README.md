@@ -3,7 +3,7 @@
 Bachelor's thesis project — **Zahra Behzad**, Computer Engineering, National University of Skills / Al‑Zahra(s) Technical College, Iran (July 2025).
 Supervisor: **Dr. Roghaiyeh Tayefeh Younesi**
 
-This repository contains the full implementation for a study on single-image super-resolution (SISR) based on the **SRCNN** architecture (Dong et al., 2016). It includes the training/evaluation pipeline used to compare multiple architectural variants (depth, Batch Normalization, PReLU, learning-rate scheduling, batch size, and synthetic noise augmentation), and a small Flask web demo that lets a user upload an image and view the super-resolved output alongside PSNR/SSIM scores.
+This repository contains the full implementation for a study on single-image super-resolution (SISR) based on the **SRCNN** architecture (Dong et al., 2016). It includes the training/evaluation pipeline used to compare multiple architectural variants (depth, Batch Normalization, PReLU, learning-rate scheduling, batch size, and synthetic noise augmentation), and a Flask web demo that lets a user upload an image and view the super-resolved output alongside PSNR/SSIM scores.
 
 ## Abstract
 
@@ -22,8 +22,6 @@ Image Super-Resolution (SR) aims to reconstruct a high-resolution (HR) image fro
 | **11 layers (best)** | **11** | **✖** | **✖** | **16** | ✖ | **33.61** | **0.9255** |
 | 11 layers + BatchNorm | 11 | ✔ | ✖ | 16 | ✖ | 26.17 | 0.7871 |
 | 11 layers + Scheduler | 11 | ✖ | ✖ | 16 | ✔ | 32.55 | 0.9101 |
-
-*(abridged — see the thesis PDF, Chapter 4, for the full ablation table of ~15 configurations)*
 
 Overall conclusions from the study:
 
@@ -74,7 +72,7 @@ The network follows the SRCNN idea (patch extraction → non-linear mapping → 
 
 The model operates on the **Y (luma) channel** in YCbCr color space; Cb/Cr channels are carried through unchanged and merged back after inference, since the human eye is most sensitive to luminance detail.
 
-Different experiment branches (see the thesis for full details) also tested:
+Different experiment branches also tested:
 - Batch Normalization after each convolution
 - PReLU instead of ReLU
 - A learning-rate scheduler
@@ -83,14 +81,14 @@ Different experiment branches (see the thesis for full details) also tested:
 
 ## Datasets
 
-- **Training / validation:** [T91](https://www.kaggle.com/datasets) dataset, split into 33×33 patches with a sliding window (`scripts/prepare_dataset.py`), then split 90/10 into train/validation (`scripts/split_train_valid_dataset.py`). In the original experiments this was uploaded to Kaggle (`/kaggle/input/srcnn-data/SRCNN/...`) — adjust `config.py` paths to match your own environment.
-- **Testing:** [Set5](http://people.rennes.inria.fr/Aline.Roumy/results/SR_BMVC12.html) standard benchmark, included in `SRCNN-code/data/Set5/GTmod12`.
+- **Training / validation:** [T91] dataset, split into 33×33 patches with a sliding window (`scripts/prepare_dataset.py`), then split 90/10 into train/validation (`scripts/split_train_valid_dataset.py`). In the original experiments this was uploaded to Kaggle (`/kaggle/input/srcnn-data/SRCNN/...`) — adjust `config.py` paths to match your own environment.
+- **Testing:** [Set5] standard benchmark, included in `SRCNN-code/data/Set5/GTmod12`.
 
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>/SRCNN-code
+git clone https://github.com/ZahraBehzad/bachelor-final-thesis.git
+cd bachelor-final-thesis/SRCNN-code
 python -m venv venv
 source venv/bin/activate        # on Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -167,7 +165,6 @@ Then open **http://127.0.0.1:5000** in a browser, upload a `.jpg`/`.jpeg`/`.png`
 4. PSNR and SSIM are computed for the reconstruction.
 5. The enhanced image and its scores are displayed alongside the original.
 
-> Note: `visualization/requirements.txt` includes some extra packages (`tensorflow`, `keras`, `tensorflow_hub`) that are not used by `app.py` in its current form — feel free to trim it down if you only need the Flask/PyTorch demo path.
 
 ## Evaluation metrics
 
@@ -189,19 +186,6 @@ Both are implemented in `image_quality_assessment.py` and used consistently acro
 1. C. Dong, C. C. Loy, K. He, and X. Tang, "Image Super-Resolution Using Deep Convolutional Networks," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 38, no. 2, pp. 295–307, Feb. 2016.
 2. J. Kim, J. K. Lee, and K. M. Lee, "Accurate Image Super-Resolution Using Very Deep Convolutional Networks," in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, Las Vegas, NV, USA, 2016, pp. 1646–1654.
 
-## Citation
-
-If you use this code, please cite the underlying thesis:
-
-```
-Z. Behzad, "Image Super-Resolution Using Convolutional Networks," B.Sc. thesis,
-National University of Skills, Al-Zahra(s) Technical College, Iran, July 2025.
-Supervisor: R. Tayefeh Younesi.
-```
-
-## License
-
-No license has been specified yet. Consider adding one (e.g., MIT) if you want others to freely reuse this code — see [choosealicense.com](https://choosealicense.com/).
 
 ## Acknowledgements
 
