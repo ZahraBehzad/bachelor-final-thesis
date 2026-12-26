@@ -3,6 +3,7 @@
 Bachelor’s thesis project: **Zahra Behzad**, Computer Engineering, National University of Skills / Al-Zahra(s) Technical College, Iran (July 2025).
 Supervisor: **Dr. Roghaiyeh Tayefeh Younesi**
 
+<<<<<<< HEAD
 This repository contains a study on single-image super-resolution (SISR) based on the **SRCNN** architecture (Dong et al.). It includes the training and evaluation code of the best model, its trained weights, a Flask web demo, the [thesis](thesis/Zahra-Behzad-Thesis-EN.pdf) (English translation) and the [defense slides](presentation/Zahra-Behzad-Defense-Slides-EN.pptx).
 
 ![Comparison on the Set5 butterfly image](results/butterfly.png_comparison.png)
@@ -21,6 +22,9 @@ This repository contains a study on single-image super-resolution (SISR) based o
 - [Limitations](#limitations)
 - [Future work](#future-work)
 - [References](#references)
+=======
+This repository contains the full implementation for a study on single-image super-resolution (SISR) based on the **SRCNN** architecture (Dong et al., 2016). It includes the training/evaluation pipeline used to compare multiple architectural variants (depth, Batch Normalization, PReLU, learning-rate scheduling, batch size, and synthetic noise augmentation), and a Flask web demo that lets a user upload an image and view the super-resolved output alongside PSNR/SSIM scores.
+>>>>>>> 421f1a032d0a3d76c8fdb7a36a2d097b4bc80e8f
 
 ## Abstract
 
@@ -52,9 +56,13 @@ All experiments were trained for 200 epochs and evaluated on Set5.
 | S&P, 11 layers + BN | 11 | ✔ | ✖ | 16 | ✖ | 26.17 | 0.7871 |
 | S&P, 11 layers + Scheduler | 11 | ✖ | ✖ | 16 | ✔ | 32.55 | 0.9101 |
 
+<<<<<<< HEAD
 ¹ The thesis reports both 0.9019 and 0.9091 for this value in different places.
 
 ### Key findings
+=======
+Overall conclusions from the study:
+>>>>>>> 421f1a032d0a3d76c8fdb7a36a2d097b4bc80e8f
 
 - The best result (**33.61 dB, 0.9255**) came from the 11-layer network **without** Batch Normalization, with batch size 16 and Salt & Pepper augmentation.
 - Salt & Pepper augmentation improved the 3-layer baseline; Gaussian noise had a negligible effect.
@@ -118,12 +126,28 @@ The code here implements the 11-layer model without BatchNorm, PReLU or a schedu
 
 The network works on the **Y (luminance) channel** of the YCbCr color space, because the eye is most sensitive to luminance detail. The Cb and Cr channels are merged back after inference.
 
+<<<<<<< HEAD
 Like the original SRCNN, it does not change the image size. The input is first brought to the target size (for example by bicubic upscaling) and the network restores detail.
 
 ## Datasets
 
 - **Training and validation:** T91, cut into patches with a sliding window and split 90/10. The images are not included. `scripts/run.py` uses 33×33 patches with a step of 14.
 - **Testing:** Set5.
+=======
+The model operates on the **Y (luma) channel** in YCbCr color space; Cb/Cr channels are carried through unchanged and merged back after inference, since the human eye is most sensitive to luminance detail.
+
+Different experiment branches also tested:
+- Batch Normalization after each convolution
+- PReLU instead of ReLU
+- A learning-rate scheduler
+- Batch sizes of 16 / 32 / 64
+- Synthetic Gaussian and Salt & Pepper noise injected into training patches
+
+## Datasets
+
+- **Training / validation:** [T91] dataset, split into 33×33 patches with a sliding window (`scripts/prepare_dataset.py`), then split 90/10 into train/validation (`scripts/split_train_valid_dataset.py`). In the original experiments this was uploaded to Kaggle (`/kaggle/input/srcnn-data/SRCNN/...`) — adjust `config.py` paths to match your own environment.
+- **Testing:** [Set5] standard benchmark, included in `SRCNN-code/data/Set5/GTmod12`.
+>>>>>>> 421f1a032d0a3d76c8fdb7a36a2d097b4bc80e8f
 
 ## Installation
 
@@ -208,7 +232,10 @@ Open <http://127.0.0.1:5000> and upload a `.jpg`, `.jpeg` or `.png` image. The d
 3. The color channels are merged back.
 4. The page shows the original and the output with PSNR and SSIM.
 
+<<<<<<< HEAD
 `visualization/requirements.txt` is the original project file and does not list PyTorch or scikit-image, so use the install command above.
+=======
+>>>>>>> 421f1a032d0a3d76c8fdb7a36a2d097b4bc80e8f
 
 ## Evaluation metrics
 
@@ -232,8 +259,14 @@ Training and testing use `image_quality_assessment.py`. The web demo uses scikit
 
 ## References
 
+<<<<<<< HEAD
 1. C. Dong, C. C. Loy, K. He, and X. Tang, “Image Super-Resolution Using Deep Convolutional Networks,” *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 38, no. 2, pp. 295–307, Feb. 2016.
 2. J. Kim, J. K. Lee, and K. M. Lee, “Accurate Image Super-Resolution Using Very Deep Convolutional Networks,” in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2016, pp. 1646–1654.
+=======
+1. C. Dong, C. C. Loy, K. He, and X. Tang, "Image Super-Resolution Using Deep Convolutional Networks," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 38, no. 2, pp. 295–307, Feb. 2016.
+2. J. Kim, J. K. Lee, and K. M. Lee, "Accurate Image Super-Resolution Using Very Deep Convolutional Networks," in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, Las Vegas, NV, USA, 2016, pp. 1646–1654.
+
+>>>>>>> 421f1a032d0a3d76c8fdb7a36a2d097b4bc80e8f
 
 ## Acknowledgements
 
