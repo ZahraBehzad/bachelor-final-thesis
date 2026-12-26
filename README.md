@@ -22,7 +22,9 @@ This repository contains a study on single-image super-resolution (SISR) based o
 - [Limitations](#limitations)
 - [Future work](#future-work)
 - [References](#references)
-=======
+
+
+
 This repository contains the full implementation for a study on single-image super-resolution (SISR) based on the **SRCNN** architecture (Dong et al., 2016). It includes the training/evaluation pipeline used to compare multiple architectural variants (depth, Batch Normalization, PReLU, learning-rate scheduling, batch size, and synthetic noise augmentation), and a Flask web demo that lets a user upload an image and view the super-resolved output alongside PSNR/SSIM scores.
 >>>>>>> 421f1a032d0a3d76c8fdb7a36a2d097b4bc80e8f
 
