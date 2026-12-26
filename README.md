@@ -3,7 +3,7 @@
 Bachelor’s thesis project: **Zahra Behzad**, Computer Engineering, National University of Skills / Al-Zahra(s) Technical College, Iran (July 2025).
 Supervisor: **Dr. Roghaiyeh Tayefeh Younesi**
 
-<<<<<<< HEAD
+
 This repository contains a study on single-image super-resolution (SISR) based on the **SRCNN** architecture (Dong et al.). It includes the training and evaluation code of the best model, its trained weights, a Flask web demo, the [thesis](thesis/Zahra-Behzad-Thesis-EN.pdf) (English translation) and the [defense slides](presentation/Zahra-Behzad-Defense-Slides-EN.pptx).
 
 ![Comparison on the Set5 butterfly image](results/butterfly.png_comparison.png)
