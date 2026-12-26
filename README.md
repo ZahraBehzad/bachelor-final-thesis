@@ -268,7 +268,8 @@ Training and testing use `image_quality_assessment.py`. The web demo uses scikit
 1. C. Dong, C. C. Loy, K. He, and X. Tang, "Image Super-Resolution Using Deep Convolutional Networks," *IEEE Transactions on Pattern Analysis and Machine Intelligence*, vol. 38, no. 2, pp. 295–307, Feb. 2016.
 2. J. Kim, J. K. Lee, and K. M. Lee, "Accurate Image Super-Resolution Using Very Deep Convolutional Networks," in *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, Las Vegas, NV, USA, 2016, pp. 1646–1654.
 
->>>>>>> 421f1a032d0a3d76c8fdb7a36a2d097b4bc80e8f
+
+
 
 ## Acknowledgements
 
