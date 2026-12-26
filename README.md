@@ -115,7 +115,6 @@ Overall conclusions from the study:
     └── Zahra-Behzad-Defense-Slides-EN.pptx
 ```
 
-The code here implements the 11-layer model without BatchNorm, PReLU or a scheduler. The other variants are documented in the thesis but their code is not included.
 
 ## Model architecture
 
