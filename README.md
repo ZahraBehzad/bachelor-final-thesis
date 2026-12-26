@@ -41,8 +41,8 @@ All experiments were trained for 200 epochs and evaluated on Set5.
 | Base SRCNN | 3 | ✖ | ✖ | default | ✖ | 32.36 | 0.9083 |
 | + Gaussian noise | 3 | ✖ | ✖ | default | ✖ | 32.36 | 0.9084 |
 | + Salt & Pepper noise (S&P) | 3 | ✖ | ✖ | default | ✖ | 32.66 | 0.9128 |
-| S&P, 4 layers | 4 | ✖ | ✖ | default | ✖ | 33.07 | 0.9019 ¹ |
-| S&P, 4 layers + BN | 4 | ✔ | ✖ | default | ✖ | 33.07 | 0.9019 ¹ |
+| S&P, 4 layers | 4 | ✖ | ✖ | default | ✖ | 33.07 | 0.9019 |
+| S&P, 4 layers + BN | 4 | ✔ | ✖ | default | ✖ | 33.07 | 0.9019 |
 | S&P, 5 layers | 5 | ✖ | ✖ | default | ✖ | 32.65 | 0.9140 |
 | S&P, 5 layers + BN | 5 | ✔ | ✖ | default | ✖ | 33.33 | 0.8944 |
 | S&P, 5 layers + BN + PReLU | 5 | ✔ | ✔ | default | ✖ | 31.93 | 0.9190 |
@@ -58,13 +58,13 @@ All experiments were trained for 200 epochs and evaluated on Set5.
 | S&P, 11 layers + BN | 11 | ✔ | ✖ | 16 | ✖ | 26.17 | 0.7871 |
 | S&P, 11 layers + Scheduler | 11 | ✖ | ✖ | 16 | ✔ | 32.55 | 0.9101 |
 
-<<<<<<< HEAD
-¹ The thesis reports both 0.9019 and 0.9091 for this value in different places.
+
 
 ### Key findings
-=======
+
+
 Overall conclusions from the study:
->>>>>>> 421f1a032d0a3d76c8fdb7a36a2d097b4bc80e8f
+
 
 - The best result (**33.61 dB, 0.9255**) came from the 11-layer network **without** Batch Normalization, with batch size 16 and Salt & Pepper augmentation.
 - Salt & Pepper augmentation improved the 3-layer baseline; Gaussian noise had a negligible effect.
